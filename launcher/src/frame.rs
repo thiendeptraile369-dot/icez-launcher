@@ -47,7 +47,7 @@ impl Launcher {
     /// chosen), as `ColorTile` draws it.
     pub(super) fn glass_instance_icon(&mut self, i: &Instance, size: f32) -> AnyElement {
         if i.kind == InstanceKind::Default && i.icon.is_none() {
-            return self.horizon_mark(size);
+            return self.brand_mark(size);
         }
         if let Some(picture) = self.instance_picture(i, size) {
             return instance_icons::centred(picture, size, self.scale).into_any_element();
@@ -606,6 +606,30 @@ impl Launcher {
         let t = self.theme;
         let wide = self.window_width >= crate::glass_home::TOP_BAR_WIDE;
         let compact = self.window_width < crate::glass_home::COMPACT;
+        // The launcher's own wordmark: the snowflake tile, then ICEZ / LAUNCHER. It keeps only
+        // the tile on narrow windows, where the pages need the room.
+        let brand = div()
+            .flex()
+            .flex_none()
+            .items_center()
+            .gap(px(10.))
+            .child(self.brand_mark(28.))
+            .children((!compact).then(|| {
+                div()
+                    .flex()
+                    .flex_col()
+                    .child(
+                        ui::text(15., FontWeight::BOLD, ink::FULL)
+                            .font_family(horizon_theme::glass::DISPLAY_FONT)
+                            .line_height(px(16.))
+                            .child("ICEZ"),
+                    )
+                    .child(
+                        ui::text(9., FontWeight::MEDIUM, ink::QUIET)
+                            .line_height(px(10.))
+                            .child("LAUNCHER"),
+                    )
+            }));
         let mut tabs = div()
             .flex()
             .items_center()
@@ -771,6 +795,7 @@ impl Launcher {
             .gap(px(12.))
             .px(px(32.))
             .pt(px(14.))
+            .child(brand)
             .child(strip)
             .children(self.toast_in_topbar())
             .child(

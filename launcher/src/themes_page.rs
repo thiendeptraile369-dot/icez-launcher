@@ -49,12 +49,12 @@ impl Launcher {
         crate::theme::from_settings(&self.settings, window.appearance())
     }
 
-    /// Settings' launcher theme: Horizon's own sky, First Light or Nord, free for everyone.
+    /// Settings' launcher theme: ICEZ LAUNCHER's own sky, First Light or Nord, free for everyone.
     /// Picking one brings its accent too; the accent row can change it after.
     pub(super) fn launcher_theme_row(&mut self, cx: &mut Context<Self>) -> Div {
         let t = self.theme;
         let current = themes::theme(self.settings.theme.as_deref()).map(|th| th.id);
-        let mut options: Vec<(Option<&'static str>, &'static str)> = vec![(None, "Horizon")];
+        let mut options: Vec<(Option<&'static str>, &'static str)> = vec![(None, "ICEZ")];
         options.extend(themes::THEMES.iter().map(|th| (Some(th.id), th.name)));
         let this = cx.entity().downgrade();
         let picker = segments("launcher-theme", &options, current, &t, move |id, _, cx| {
@@ -62,7 +62,7 @@ impl Launcher {
                 this.settings.theme = id.map(str::to_owned);
                 this.settings.accent = match themes::theme(id) {
                     Some(picked) => picked.accent.accent(),
-                    None => Accent::VIOLET,
+                    None => Accent::default(),
                 };
                 this.save_settings();
                 this.restyle = true;
@@ -134,7 +134,7 @@ impl Launcher {
             Some(
                 div()
                     .child(tr(
-                        "Horizon's violet by default. Every colour keeps text as easy to read.",
+                        "ICEZ's blue by default. Every colour keeps text easy to read.",
                     ))
                     .into_any_element(),
             ),
@@ -416,7 +416,7 @@ impl Launcher {
                 .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
                     let s = &mut this.settings;
                     s.appearance = Default::default();
-                    s.accent = Accent::VIOLET;
+                    s.accent = Accent::default();
                     s.theme = None;
                     s.glass = None;
                     s.blur = None;
@@ -630,7 +630,7 @@ impl Launcher {
         let said = if custom {
             tr("Your picture, behind Home, cropped to fill it.")
         } else {
-            tr("Horizon's landscape. Pick a PNG, JPEG or WebP picture of your own.")
+            tr("ICEZ LAUNCHER's landscape. Pick a PNG, JPEG or WebP picture of your own.")
         };
         let detail = div().flex().flex_col().child(said.to_string()).children(
             self.background_error

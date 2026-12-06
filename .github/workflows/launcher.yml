@@ -1,4 +1,4 @@
-# Horizon Offline Launcher: tests on every push and pull request; a tag `launcher@1.2.3` builds the
+# ICEZ LAUNCHER: tests on every push and pull request; a tag `launcher@1.2.3` builds the
 # launcher for Windows (x64 with its installer, and ARM64), Linux and macOS, signs the checksums and publishes them
 # as a GitHub release, which launchers already installed update themselves from.
 name: launcher
@@ -136,8 +136,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: matrix.name == 'windows'
         with:
-          name: Horizon-Offline-Launcher-Setup.exe
-          path: dist/Horizon-Offline-Launcher-Setup.exe
+          name: ICEZ-Launcher-Setup.exe
+          path: dist/ICEZ-Launcher-Setup.exe
 
   release:
     needs: [test, build]
@@ -163,7 +163,7 @@ jobs:
         run: cargo run --locked --quiet -p horizon-release-sign -- verify --tag "$GITHUB_REF_NAME" dist
       - uses: softprops/action-gh-release@v2
         with:
-          name: Horizon Offline Launcher ${{ github.ref_name }}
+          name: ICEZ LAUNCHER ${{ github.ref_name }}
           files: |
             dist/*
             install.ps1

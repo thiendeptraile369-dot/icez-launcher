@@ -1,7 +1,7 @@
-; Horizon Offline Launcher's Windows installer (Inno Setup 6), built by .github/workflows/launcher.yml:
+; ICEZ LAUNCHER's Windows installer (Inno Setup 6), built by .github/workflows/launcher.yml:
 ;   iscc /DAppVersion=1.2.0 /DSource=path\to\horizon-launcher.exe /Odist packaging\windows\setup.iss
 ; It installs for this user only, without administrator rights, in the same place as install.ps1
-; (%LOCALAPPDATA%\Programs\HorizonOfflineLauncher), so either one updates the other's install and the
+; (%LOCALAPPDATA%\Programs\ICEZ LAUNCHER), so either one updates the other's install and the
 ; launcher's own updates replace the same file. Uninstalling keeps the game, worlds and settings
 ; (%APPDATA%\horizon-launcher).
 
@@ -11,26 +11,23 @@
 #ifndef Source
   #define Source "..\..\launcher\target\release\horizon-launcher.exe"
 #endif
-#define AppName "Horizon Offline Launcher"
-#define AppExe "horizon-offline-launcher.exe"
+#define AppName "ICEZ LAUNCHER"
+#define AppExe "horizon-launcher.exe"
 
 [Setup]
-AppId={{6F0C3B7E-4A1D-4C8B-9E52-3D7A1F2B8C90}
+AppId={{3C7B1E9A-8D24-4F61-B5A0-7E2C9D4F1A83}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=gerdaroot
-AppPublisherURL=https://github.com/gerdaroot/Horizon-Offline-Launcher
-AppSupportURL=https://github.com/gerdaroot/Horizon-Offline-Launcher/issues
-AppUpdatesURL=https://github.com/gerdaroot/Horizon-Offline-Launcher/releases
-DefaultDirName={localappdata}\Programs\HorizonOfflineLauncher
+AppPublisher=ICEZ
+DefaultDirName={localappdata}\Programs\ICEZ LAUNCHER
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 DisableReadyPage=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-OutputBaseFilename=Horizon-Offline-Launcher-Setup
+OutputBaseFilename=ICEZ-Launcher-Setup
 SetupIconFile=..\icons\horizon.ico
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName}

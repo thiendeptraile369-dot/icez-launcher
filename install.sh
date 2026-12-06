@@ -1,9 +1,9 @@
 #!/bin/sh
-# Installs Horizon Offline Launcher on Linux (x86-64) or macOS (Apple Silicon), for this user only.
+# Installs ICEZ LAUNCHER on Linux (x86-64) or macOS (Apple Silicon), for this user only.
 #   curl -fsSL https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/install.sh | sh
 # Linux: ~/.local/share/horizon-offline-launcher, `horizon-offline-launcher` in ~/.local/bin, and
 # the launcher adds itself to the applications menu when it first starts.
-# macOS: ~/Applications/Horizon Offline Launcher/, `horizon-offline-launcher` in ~/.local/bin.
+# macOS: ~/Applications/ICEZ LAUNCHER/, `horizon-offline-launcher` in ~/.local/bin.
 set -eu
 
 REPO="gerdaroot/Horizon-Offline-Launcher"
@@ -16,7 +16,7 @@ case "$(uname -s)" in
     ;;
   Darwin)
     ASSET="horizon-launcher-macos-arm64.zip"
-    DIR="$HOME/Applications/Horizon Offline Launcher"
+    DIR="$HOME/Applications/ICEZ LAUNCHER"
     ;;
   *)
     echo "Unsupported system: $(uname -s). On Windows run install.ps1." >&2
@@ -24,7 +24,7 @@ case "$(uname -s)" in
     ;;
 esac
 
-echo "Horizon Offline Launcher"
+echo "ICEZ LAUNCHER"
 echo "  Downloading $ASSET"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT

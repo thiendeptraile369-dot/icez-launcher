@@ -55,7 +55,7 @@ fn report(panic: &str) -> String {
         .map(|h| format!("What to do: {h}\n\n"))
         .unwrap_or_default();
     format!(
-        "Horizon Offline Launcher {} crashed\n\
+        "ICEZ LAUNCHER {} crashed\n\
          Time: {}\n\
          System: {} {}\n\n\
          {panic}\n\n\
@@ -81,11 +81,11 @@ fn tell(file: &std::path::Path, hint: Option<&str>) {
     let wide = |s: &str| s.encode_utf16().chain([0]).collect::<Vec<u16>>();
     let hint = hint.map(|h| format!("{h}\n\n")).unwrap_or_default();
     let text = wide(&format!(
-        "Horizon Offline Launcher crashed.\n\n{hint}The report is in:\n{}\n\nPlease attach it to an \
+        "ICEZ LAUNCHER crashed.\n\n{hint}The report is in:\n{}\n\nPlease attach it to an \
          issue on github.com/gerdaroot/Horizon-Offline-Launcher.",
         file.display()
     ));
-    let caption = wide("Horizon Offline Launcher");
+    let caption = wide("ICEZ LAUNCHER");
     // MB_OK | MB_ICONERROR
     unsafe { MessageBoxW(0, text.as_ptr(), caption.as_ptr(), 0x10) };
 }

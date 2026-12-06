@@ -288,7 +288,7 @@ impl Launcher {
     /// loader's logo.
     fn auto_mark(&mut self, kind: NewKind, loader: Loader, size: f32) -> AnyElement {
         let mark = match kind {
-            NewKind::Horizon => return self.horizon_mark(size),
+            NewKind::Horizon => return self.brand_mark(size),
             NewKind::Vanilla => self.grass_mark(size),
             NewKind::Modded => self.loader_logo(loader.id(), size),
         };
@@ -863,7 +863,7 @@ impl Launcher {
             .map_or_else(|| "Horizon".into(), |i| i.name.clone());
         let icon = match &selected {
             Some(i) => self.glass_instance_icon(i, 36.),
-            None => self.horizon_mark(36.),
+            None => self.brand_mark(36.),
         };
         let card = |on: bool, id: &'static str| {
             choice(id, on, &t)

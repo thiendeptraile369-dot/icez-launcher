@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Installs Horizon Offline Launcher on Windows: the launcher, a Start menu shortcut and a desktop
+  Installs ICEZ LAUNCHER on Windows: the launcher, a Start menu shortcut and a desktop
   shortcut. No administrator rights needed.
 
 .DESCRIPTION
@@ -20,9 +20,9 @@ param(
 $ErrorActionPreference = "Stop"
 $Repo = "gerdaroot/Horizon-Offline-Launcher"
 $Asset = "horizon-launcher-windows-x64.zip"
-$Name = "Horizon Offline Launcher"
-$Dir = Join-Path $env:LOCALAPPDATA "Programs\HorizonOfflineLauncher"
-$Target = Join-Path $Dir "horizon-offline-launcher.exe"
+$Name = "ICEZ LAUNCHER"
+$Dir = Join-Path $env:LOCALAPPDATA "Programs\ICEZ LAUNCHER"
+$Target = Join-Path $Dir "horizon-launcher.exe"
 
 function Say($text) { Write-Host "  $text" }
 

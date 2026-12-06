@@ -1,4 +1,4 @@
-//! The pixel sunset behind the glass look: a port of the website's `HorizonScene`
+//! The pixel ice field behind the glass look: a port of the website's `HorizonScene`
 //! (horizon-site `components/horizon-scene.tsx`, as the launcher mockup draws it with
 //! `wideSun={{ x: 0.72, scale: 1.1, rise: 0.1 }}`), with its seeds, its random draws in the same
 //! order and its colour sums, so the same window size gives the same picture.
@@ -27,8 +27,8 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 const SKY: [u32; 15] = [
-    0x0a0919, 0x0f0c28, 0x151136, 0x1d1444, 0x281850, 0x361b5b, 0x481e66, 0x5d236e, 0x752873,
-    0x902f76, 0xab3a75, 0xc64a71, 0xde5f6a, 0xef7c63, 0xf89d62,
+    0x05070f, 0x07101f, 0x0a172c, 0x0d1f3a, 0x112947, 0x153457, 0x1a4266, 0x205276, 0x2a6485,
+    0x3a7a92, 0x5693a0, 0x7cb0b2, 0xa9cec8, 0xd2e7de, 0xf0f7f2,
 ];
 const SKY_STEPS: usize = SKY.len() - 4;
 /// The sky gradient's stop positions, `(i / SKY_STEPS)^(1 / 2.3)`: `sky_rgb` runs once per
@@ -37,17 +37,17 @@ static SKY_STOPS: std::sync::LazyLock<[f64; SKY_STEPS + 1]> = std::sync::LazyLoc
     std::array::from_fn(|i| (i as f64 / SKY_STEPS as f64).powf(1. / 2.3))
 });
 const SUN: [u32; 7] = [
-    0xfff5d2, 0xffe4a0, 0xffca78, 0xffac5f, 0xff8c58, 0xfb6c62, 0xee5277,
+    0xffffff, 0xf2fbff, 0xdff4ff, 0xc7e9ff, 0xa9d8f7, 0x8bc2ea, 0x6fa8d8,
 ];
-const HALO: u32 = 0xff8d6a;
-const FOG: u32 = 0xe0697c;
-const RIM: u32 = 0xffb27c;
-const CLOUD_HIGH: u32 = 0x5f2c7c;
-const CLOUD_LOW: u32 = 0xc95985;
-const CLOUD_TOP: u32 = 0xf3a6bd;
-const FIREFLY: u32 = 0xffd98c;
-const STAR_COOL: u32 = 0xd2c8ff;
-const STAR_WARM: u32 = 0xfff3e4;
+const HALO: u32 = 0x8fc8ef;
+const FOG: u32 = 0x9fb8d0;
+const RIM: u32 = 0xd8f0ff;
+const CLOUD_HIGH: u32 = 0x2a3d63;
+const CLOUD_LOW: u32 = 0x8fa9c9;
+const CLOUD_TOP: u32 = 0xe3f0fb;
+const FIREFLY: u32 = 0xc8f0ff;
+const STAR_COOL: u32 = 0xcfe6ff;
+const STAR_WARM: u32 = 0xeef8ff;
 const MARGIN: i32 = 20;
 /// The mockup's sun: right of centre, a little bigger and higher (`wideSun`), on wide windows.
 const WIDE_SUN: (f64, f64, f64) = (0.72, 1.1, 0.1);
@@ -371,8 +371,8 @@ impl Model {
                 170.,
                 0.2,
                 0.25,
-                0x3f1f5c,
-                0xc45a7f,
+                0x1b2d4a,
+                0x5d8ab8,
                 1.,
             ),
             ridge(
@@ -383,8 +383,8 @@ impl Model {
                 130.,
                 0.35,
                 0.55,
-                0x25123e,
-                0x7a3068,
+                0x122036,
+                0x3f6690,
                 0.8,
             ),
             ridge(
@@ -395,8 +395,8 @@ impl Model {
                 100.,
                 0.5,
                 1.,
-                0x100a1f,
-                0x2c1640,
+                0x080f1c,
+                0x223a5a,
                 0.6,
             ),
         ];
@@ -1458,10 +1458,11 @@ mod tests {
     use super::*;
 
     /// The website's own code (horizon-scene.tsx's `rng`, `buildScene`, `renderPixels`, run in
-    /// Node at 1280 × 772) gave these: the first draws of seed 7, the scene's measures, each cloud's
-    /// row, size and mask sum, and an FNV-1a hash of its whole pixel buffer at 0 s and 5.3 s.
+    /// Node at 1280 × 772) gave these: the first draws of seed 7, the scene's measures and each
+    /// cloud's row, size and mask sum. The palette is ICEZ LAUNCHER's, not the website's, so the
+    /// pixels are only checked to be the same twice.
     #[test]
-    fn the_scene_matches_the_website_pixel_for_pixel() {
+    fn the_scene_keeps_the_website_draws_and_paints_the_same_picture_twice() {
         let mut r = Rng(7);
         let draws: Vec<f64> = (0..3).map(|_| r.next()).collect();
         assert_eq!(
@@ -1496,8 +1497,17 @@ mod tests {
                 (139, 36, 6, 225)
             ]
         );
-        assert_eq!(fnv(&composite(&m, 0.)), 0xa8f0b1c50b378d7a);
-        assert_eq!(fnv(&composite(&m, 5.3)), 0x6c05b4e8bdbbd1fc);
+        // Same seeds, same size: the same picture, frame after frame and between models.
+        let again = Model::new(1280., 772.);
+        for time in [0., 5.3] {
+            assert_eq!(fnv(&composite(&m, time)), fnv(&composite(&again, time)));
+        }
+        assert_ne!(fnv(&composite(&m, 0.)), fnv(&composite(&m, 5.3)));
+        // A different size paints a different picture.
+        assert_ne!(
+            fnv(&composite(&m, 0.)),
+            fnv(&composite(&Model::new(1920., 1080.), 0.))
+        );
     }
 
     /// The pixel layer as the website's buffer holds it (`-1` empty), built from what this module

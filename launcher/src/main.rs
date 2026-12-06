@@ -1,4 +1,4 @@
-//! Horizon launcher: installs Horizon builds, prepares them from the player's own Minecraft,
+//! ICEZ LAUNCHER: installs Horizon builds, prepares them from the player's own Minecraft,
 //! and starts the client or a dedicated server.
 
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
@@ -1613,7 +1613,7 @@ impl Launcher {
         for home in homes {
             match backend::switch_from_auto(&home, api) {
                 Ok(changed) => switched |= changed,
-                Err(e) => eprintln!("Horizon launcher: could not switch to {label}: {e}"),
+                Err(e) => eprintln!("ICEZ LAUNCHER: could not switch to {label}: {e}"),
             }
         }
         switched.then_some(label)
@@ -2211,35 +2211,36 @@ fn version_tag(tag: &str) -> Div {
         )
 }
 
-/// Horizon's mark: two stems, their reflection below, and the horizon across in the accent.
+/// ICEZ LAUNCHER's mark: a pixel snowflake, six arms from the centre, its tips in the accent.
 fn mark(size: f32, t: &Theme) -> Div {
     let u = size / 16.;
-    let stem = |x: f32, y: f32, color: Hsla| {
+    let pixel = |x: i32, y: i32, color: Hsla| {
         div()
             .absolute()
-            .left(px(x * u))
-            .top(px(y * u))
-            .w(px(2. * u))
-            .h(px(4. * u))
+            .left(px(x as f32 * u))
+            .top(px(y as f32 * u))
+            .size(px(u))
             .bg(color)
     };
-    div()
-        .relative()
-        .flex_none()
-        .size(px(size))
-        .child(stem(4., 3., t.ink))
-        .child(stem(10., 3., t.ink))
-        .child(stem(4., 8., t.ink.opacity(0.36)))
-        .child(stem(10., 8., t.ink.opacity(0.36)))
-        .child(
-            div()
-                .absolute()
-                .left(px(u))
-                .top(px(7. * u))
-                .w(px(14. * u))
-                .h(px(u))
-                .bg(t.accent),
-        )
+    // The arms, on a 16 x 16 grid: the vertical, the horizontal and the two diagonals.
+    const ARM: [(i32, i32); 32] = [
+        (7, 2), (7, 3), (7, 4), (7, 5), (7, 6), (7, 8), (7, 9), (7, 10), (7, 11), (7, 12),
+        (2, 7), (3, 7), (4, 7), (5, 7), (6, 7), (8, 7), (9, 7), (10, 7), (11, 7), (12, 7),
+        (4, 4), (5, 5), (6, 6), (8, 8), (9, 9), (10, 10),
+        (10, 4), (9, 5), (8, 6), (6, 8), (5, 9), (4, 10),
+    ];
+    // The tips and the centre, in the accent.
+    const TIP: [(i32, i32); 9] = [
+        (7, 1), (7, 13), (1, 7), (13, 7), (3, 3), (11, 3), (3, 11), (11, 11), (7, 7),
+    ];
+    let mut out = div().relative().flex_none().size(px(size));
+    for (x, y) in ARM {
+        out = out.child(pixel(x, y, t.ink));
+    }
+    for (x, y) in TIP {
+        out = out.child(pixel(x, y, t.accent));
+    }
+    out
 }
 
 /// The last thing the player did was press Tab: focused controls show a ring (a click focuses them
@@ -3756,7 +3757,7 @@ impl Launcher {
         page
     }
 
-    /// "Horizon crashed": the report and the logs, and where to report it.
+    /// "ICEZ LAUNCHER crashed": the report and the logs, and where to report it.
     fn crash_notice(&self, crash: Crash, cx: &mut Context<Self>) -> Div {
         let t = self.theme;
         let mut actions = div().flex().flex_wrap().gap(px(8.)).mt(px(8.));
@@ -3832,7 +3833,7 @@ impl Launcher {
             .child(
                 text(theme::HEADING)
                     .text_color(t.ink)
-                    .child(tr("Horizon crashed")),
+                    .child(tr("ICEZ LAUNCHER crashed")),
             );
         if !crash.summary.is_empty() {
             body = body.child(div().text_color(t.ink_soft).child(crash.summary));
@@ -5582,7 +5583,7 @@ impl Render for Launcher {
                 .line_height(px(theme::WORDMARK.px * 0.5))
                 .font_weight(FontWeight::BOLD)
                 .text_color(t.ink)
-                .children("HORIZON".chars().enumerate().map(|(i, c)| {
+                .children("ICEZ".chars().enumerate().map(|(i, c)| {
                     let at = held - i as f32 * theme::STAGGER.as_secs_f32() * 1.5;
                     let p = ease_out_cubic(at / theme::ENTER.as_secs_f32());
                     div()
@@ -5738,8 +5739,8 @@ fn page_after_startup(page: Page, data_folder_failed: bool) -> Page {
 fn menus() -> Vec<Menu> {
     vec![
         Menu {
-            name: "Horizon Launcher".into(),
-            items: vec![MenuItem::action("Quit Horizon Launcher", Quit)],
+            name: "ICEZ LAUNCHER".into(),
+            items: vec![MenuItem::action("Quit ICEZ LAUNCHER", Quit)],
             disabled: false,
         },
         Menu {
@@ -6061,10 +6062,10 @@ mod tests {
     #[test]
     fn the_app_menu_has_quit() {
         let menus = super::menus();
-        assert_eq!(menus[0].name, "Horizon Launcher");
+        assert_eq!(menus[0].name, "ICEZ LAUNCHER");
         assert!(matches!(
             &menus[0].items[0],
-            gpui::MenuItem::Action { name, .. } if name == "Quit Horizon Launcher"
+            gpui::MenuItem::Action { name, .. } if name == "Quit ICEZ LAUNCHER"
         ));
     }
 

@@ -1,10 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-  <title>Horizon</title>
+  <title>ICEZ LAUNCHER</title>
+  <defs>
+    <radialGradient id="ice" cx="50%" cy="42%" r="72%">
+      <stop offset="0" stop-color="#17507c"/>
+      <stop offset=".55" stop-color="#0b1e33"/>
+      <stop offset="1" stop-color="#05080f"/>
+    </radialGradient>
+  </defs>
   <clipPath id="tile"><rect width="16" height="16" rx="3.5"/></clipPath>
   <g clip-path="url(#tile)">
-    <rect width="16" height="16" fill="#16181f"/>
-    <g fill="#ecedf3"><rect x="4" y="3" width="2" height="4"/><rect x="10" y="3" width="2" height="4"/></g>
-    <g fill="#ecedf3" opacity=".36"><rect x="4" y="8" width="2" height="4"/><rect x="10" y="8" width="2" height="4"/></g>
-    <rect y="7" width="16" height="1" fill="#9a86ff"/>
+    <rect width="16" height="16" fill="url(#ice)"/>
+    <path fill="#eaf6ff" d="M7 2h1v5h-1zM7 8h1v5h-1zM2 7h5v1h-5zM8 7h5v1h-5zM4 4h1v1h-1zM5 5h1v1h-1zM6 6h1v1h-1zM8 8h1v1h-1zM9 9h1v1h-1zM10 10h1v1h-1zM10 4h1v1h-1zM9 5h1v1h-1zM8 6h1v1h-1zM6 8h1v1h-1zM5 9h1v1h-1zM4 10h1v1h-1z"/>
+    <path fill="#4cc3ff" d="M7 1h1v1h-1zM7 13h1v1h-1zM1 7h1v1h-1zM13 7h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM3 11h1v1h-1zM11 11h1v1h-1zM7 7h1v1h-1z"/>
   </g>
 </svg>
