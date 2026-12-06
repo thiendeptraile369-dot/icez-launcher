@@ -137,6 +137,16 @@ impl Launcher {
 
     /// Overview: the last screenshots and the patch log side by side, then `rows`.
     fn glass_overview(&mut self, rows: Div, cx: &mut Context<Self>) -> Div {
+        // Minimal home (performance mode, on by default): no screenshots to decode and no patch
+        // log to lay out — only the game log while one runs, then what Play still needs.
+        if self.settings.performance() {
+            return div()
+                .flex()
+                .flex_col()
+                .gap(px(20.))
+                .children(self.overview_log())
+                .child(rows);
+        }
         let wide = self.window_width >= crate::glass_home::SIDE_BY_SIDE;
         let shots = self.overview_shots(cx);
         let patch = div()

@@ -55,6 +55,9 @@ impl Launcher {
         // that it takes what is left, and the puzzle (the Mods tab below does the same) gives
         // way to it.
         let wide = self.window_width >= WIDE;
+        // Minimal home (performance mode, on by default): no invite field on the head; joining a
+        // friend stays on the Multiplayer tab.
+        let minimal = self.settings.performance();
         let mods = ui::big_icon("home-mods", "puzzle", &self.theme).on_click(cx.listener(
             |this, _: &ClickEvent, _, cx| {
                 this.home_tab = home_tabs::HomeTab::Mods;
@@ -74,7 +77,7 @@ impl Launcher {
                 .children(Some(mods))
                 .children(self.folder_group(java.is_none(), cx))
                 .child(div().flex_1().min_w(px(22.)))
-                .child(self.glass_join_friend(tag, true, cx))
+                .children((!minimal).then(|| self.glass_join_friend(tag, true, cx)))
         } else {
             div()
                 .mt(px(32.))
@@ -90,7 +93,7 @@ impl Launcher {
                         .children(java.is_none().then(|| self.glass_picker(cx)))
                         .children(self.folder_group(java.is_none(), cx)),
                 )
-                .child(self.glass_join_friend(tag, false, cx))
+                .children((!minimal).then(|| self.glass_join_friend(tag, false, cx)))
         };
         div()
             .flex()
