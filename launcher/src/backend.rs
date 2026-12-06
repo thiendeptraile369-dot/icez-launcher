@@ -9,13 +9,17 @@ use std::process::{Child, ChildStdin, Command, Stdio};
 use std::sync::mpsc::Sender;
 use std::sync::{Arc, Mutex};
 
-/// Game and launcher releases come from this fork (signed with its own key, release-keys.txt),
-/// never from upstream's `horizon-rust/horizon`: those would bring the account gate back.
+/// Horizon's builds (the game and its Nightlies) come from this fork, signed with its own key
+/// (release-keys.txt), never from upstream's `horizon-rust/horizon`: those would bring the account
+/// gate back.
 pub const REPO: &str = "gerdaroot/Horizon-Offline-Launcher";
+/// ICEZ LAUNCHER's own releases: the launcher updates only from here, so no Horizon release ever
+/// replaces this build. Empty until the first `launcher@` release is published there.
+pub const LAUNCHER_REPO: &str = "thiendeptraile369-dot/icez-launcher";
 /// Horizon's own repository: native mods' sources and commits this fork doesn't have come from it.
 pub const UPSTREAM_REPO: &str = "horizon-rust/horizon";
 pub const README_URL: &str =
-    "https://github.com/gerdaroot/Horizon-Offline-Launcher/blob/main/launcher/README.md";
+    "https://github.com/thiendeptraile369-dot/icez-launcher/blob/main/launcher/README.md";
 /// The players' page on connecting an AI agent (the website's docs/agents.md).
 pub const AGENT_DOCS_URL: &str = "https://playhorizon.dev/docs/agents";
 /// This launcher's version: the release workflow sets `HORIZON_LAUNCHER_VERSION` from the
@@ -818,8 +822,17 @@ fn game_releases_with(
 /// a day, so the newest launcher release can be older than all of those: then the newest
 /// `launcher@` and `launcher-v` tags are looked up one by one (a draft's tag is skipped: it has no
 /// public release).
-fn launcher_releases_in(list: &serde_json::Value) -> Vec<Release> {
-    launcher_releases_in_with(list, |url| crate::github::json(&url))
+fn launcher_releases_in(_games: &serde_json::Value) -> Vec<Release> {
+    // The list given is Horizon's (the game's): the launcher's own releases live in another
+    // repository, so that a newer Horizon launcher is never offered in place of this one.
+    let list = crate::github::json(&launcher_release_list_url())
+        .unwrap_or_else(|_| serde_json::json!([]));
+    launcher_releases_in_with(&list, |url| crate::github::json(&url))
+}
+
+/// The API URL whose answer is every ICEZ LAUNCHER release.
+fn launcher_release_list_url() -> String {
+    format!("https://api.github.com/repos/{LAUNCHER_REPO}/releases?per_page=100")
 }
 
 fn launcher_releases_in_with(
@@ -830,7 +843,7 @@ fn launcher_releases_in_with(
     if found.iter().any(|r| r.asset.is_some()) {
         return found;
     }
-    let api = format!("https://api.github.com/repos/{REPO}");
+    let api = format!("https://api.github.com/repos/{LAUNCHER_REPO}");
     let mut tags = Vec::new();
     for prefix in [LAUNCHER_TAG_PREFIX, OLD_LAUNCHER_TAG_PREFIX] {
         // Every `launcher@` tag is newer than every `launcher-v` one: those only when there is none.
